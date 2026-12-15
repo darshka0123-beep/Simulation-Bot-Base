@@ -137,7 +137,7 @@ public class SwerveModuleIOComp extends SwerveModuleIO {
 
   @Override
   public double getPivotSupplyTorqueAmps() {
-    return mPivotSupply.getValueAsDouble();
+    return mPivotTorque.getValueAsDouble();
   }
 
   @Override
@@ -221,7 +221,10 @@ public class SwerveModuleIOComp extends SwerveModuleIO {
     mDrive.setControl(
         mVelocityFocReq
             .withVelocity(speedRevsPerSec)
-            .withFeedForward(Flags.kDrivetrainContants.getDriveGearboxKt() / torqueNm)
+            .withFeedForward(
+              torqueNm
+                /(Flags.kDrivetrainContants.getDriveMotorKt()
+              * Flags.kDrivetrainContants.getDriveRotorToMechRatio()))
             .withSlot(0));
   }
 

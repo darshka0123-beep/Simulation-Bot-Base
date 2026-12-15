@@ -49,6 +49,8 @@ public class SwerveModuleIOSim extends SwerveModuleIO {
   @Override
   public void periodic() {
     super.periodic();
+    mPivotSim.update(0.02);
+    mDriveSim.update(0.02);
   }
 
   @Override
@@ -97,7 +99,6 @@ public class SwerveModuleIOSim extends SwerveModuleIO {
             12.0);
 
     mPivotSim.setInputVoltage(mPivotAppliedVolts);
-    mPivotSim.update(0.02);
   }
 
   @Override
@@ -150,7 +151,6 @@ public class SwerveModuleIOSim extends SwerveModuleIO {
             -12.0,
             12.0);
     mDriveSim.setInputVoltage(mDriveAppliedVolts);
-    mDriveSim.update(0.02);
   }
 
   @Override
@@ -162,6 +162,8 @@ public class SwerveModuleIOSim extends SwerveModuleIO {
   public void neutral() {
     mPivotAppliedVolts = 0.0;
     mDriveAppliedVolts = 0.0;
+    mPivotSim.setInputVoltage(0.0);
+    mDriveSim.setInputVoltage(0.0);
   }
 
   @Override

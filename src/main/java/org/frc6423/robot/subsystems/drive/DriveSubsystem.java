@@ -237,10 +237,10 @@ public class DriveSubsystem implements Mechanism {
 
   protected DriveSubsystem(
       GyroIO gyro,
-      SwerveModuleIO frontRight,
-      SwerveModuleIO backRight,
       SwerveModuleIO frontLeft,
-      SwerveModuleIO backLeft) {
+      SwerveModuleIO frontRight,
+      SwerveModuleIO backLeft,
+      SwerveModuleIO backRight) {
     mGyro = gyro;
 
     mFrontRightModule = frontRight;
@@ -250,7 +250,7 @@ public class DriveSubsystem implements Mechanism {
 
     mModules =
         new SwerveModuleIO[] {
-          mFrontRightModule, mBackRightModule, mFrontLeftModule, mBackLeftModule
+          mFrontLeftModule, mFrontRightModule, mBackLeftModule, mBackRightModule
         };
 
     mPoseEstimator =
@@ -268,6 +268,14 @@ public class DriveSubsystem implements Mechanism {
     mAngularController.enableContinuousInput(0.0, 2 * Math.PI);
 
     mF2d = new Field2d();
+    applyTolerances();
+  }
+
+  private void applyTolerances(){
+    double meters = kTranslationalFeedbackTolerance.get() / 100.0;
+    mTranslationalXController.setTolerance(meters);
+    mTranslationalYController.setTolerance(meters);
+    mAngularController.setTolerance(Math.toRadians(kAngularFeebackToleranceDeg.get()));
   }
 
   public void periodic() {
@@ -305,6 +313,8 @@ public class DriveSubsystem implements Mechanism {
 
       resetFeedbackControllers();
     }
+
+    applyTolerances();
   }
 
   public void simulationPeriodic() {
@@ -325,7 +335,7 @@ public class DriveSubsystem implements Mechanism {
    */
   @Logged(name = "Within Translational Tolerance (bool)", importance = Importance.INFO)
   public boolean isAtTranslationalTarget() {
-    return mTranslationalXController.atSetpoint() && mTranslationalYController.atSetpoint();
+    return mTranslationalXController.atGoal() && mTranslationalYController.atGoal();
   }
 
   /**

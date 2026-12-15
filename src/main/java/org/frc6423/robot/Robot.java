@@ -70,16 +70,7 @@ public class Robot extends OpModeRobot {
           // root logger explicitly from the robot loop instead.
           config.loggingPeriod = Seconds.of(0.02);
         });
-
-    var epilogueConfig = Epilogue.getConfig();
-    addPeriodic(
-        () ->
-            Epilogue.org_frc6423_robot_RobotLogger.tryUpdate(
-                epilogueConfig.table.getTable(epilogueConfig.root),
-                this,
-                epilogueConfig.errorHandler),
-        epilogueConfig.loggingPeriod.in(Seconds));
-  }
+      }
 
   /** This function is called exactly once when the DS first connects. */
   @Override
